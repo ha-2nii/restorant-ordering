@@ -26,11 +26,14 @@ export function AuthProvider({ children }) {
       localStorage.setItem('habeshabites_user', JSON.stringify(u))
       return u
     } catch (err) {
-      // Offline fallback: store a minimal user object
-      const fallback = { id: null, name: email.split('@')[0], email, role: 'customer' }
-      setUser(fallback)
-      localStorage.setItem('habeshabites_user', JSON.stringify(fallback))
-      return fallback
+      // Offline fallback only for genuine network failures (TypeError), not auth errors (401)
+      if (err instanceof TypeError) {
+        const fallback = { id: null, name: email.split('@')[0], email, role: 'customer' }
+        setUser(fallback)
+        localStorage.setItem('habeshabites_user', JSON.stringify(fallback))
+        return fallback
+      }
+      throw err
     } finally {
       setIsLoading(false)
     }

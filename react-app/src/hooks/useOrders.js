@@ -1,20 +1,25 @@
 import { useState, useEffect } from 'react'
 import { getUserOrders } from '../api/ordersApi.js'
 
-export function useOrders(userId) {
+function filterLocalOrders(orders, userId, userName) {
+  if (!orders || orders.length === 0) return []
+  return orders.filter(o => {
+    if (userId && o.user_id && String(o.user_id) === String(userId)) return true
+    if (userName && o.customer_name && o.customer_name.toLowerCase() === userName.toLowerCase()) return true
+    // If neither userId nor userName match anything, show nothing (not all orders)
+    return false
+  })
+}
+
+export function useOrders(userId, userName) {
   const [orders, setOrders] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
 
   useEffect(() => {
     if (!userId) {
-      // Load from localStorage when no user id
-      try {
-        const local = JSON.parse(localStorage.getItem('habeshabites_admin_orders') || '[]')
-        setOrders(local)
-      } catch (_) {
-        setOrders([])
-      }
+      // No user logged in — return empty rather than leaking all orders
+      setOrders([])
       setLoading(false)
       return
     }
@@ -31,7 +36,7 @@ export function useOrders(userId) {
       } catch (_) {
         try {
           const local = JSON.parse(localStorage.getItem('habeshabites_admin_orders') || '[]')
-          setOrders(local)
+          setOrders(filterLocalOrders(local, userId, userName))
         } catch (_2) {
           setOrders([])
         }
@@ -41,7 +46,7 @@ export function useOrders(userId) {
     }
 
     load()
-  }, [userId])
+  }, [userId, userName])
 
   return { orders, loading, error }
 }

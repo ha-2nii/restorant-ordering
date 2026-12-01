@@ -15,7 +15,7 @@ const STATUS_COLORS = {
 export default function ProfilePage() {
   const navigate = useNavigate()
   const { user, loadMe, profileStats } = useAuth()
-  const { orders, loading: ordersLoading } = useOrders(user?.id)
+  const { orders, loading: ordersLoading } = useOrders(user?.id, user?.name)
   const [activeTab, setActiveTab] = useState('overview')
   const [orderFilter, setOrderFilter] = useState('all')
   const [trackStep, setTrackStep] = useState(0)
