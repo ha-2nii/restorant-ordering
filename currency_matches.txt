@@ -1,0 +1,48 @@
+================================================================================
+HABESHA BITES - CURRENCY AUDIT: ALL DOLLAR REFERENCES CONVERTED TO BIRR (ETB)
+================================================================================
+
+[RESOLVED] admin.html:135:   <div class="kpi-value" id="kpiTotalRevenue">0.00 Birr</div>
+[RESOLVED] admin.html:142:   <i class="fa-solid fa-coins"></i> (replaced fa-sack-dollar icon)
+[RESOLVED] admin.html:421:   <label for="dishPrice">Price (Birr) *</label> (placeholder="250.00")
+[RESOLVED] admin.js:428:     dom.kpiTotalRevenue.textContent = `${totalRev.toFixed(2)} Birr`;
+[RESOLVED] admin.js:468:     <td><strong>${parseFloat(order.total_amount).toFixed(2)} Birr</strong></td>
+[RESOLVED] admin.js:532:     <div style="font-weight: 800; font-size: 0.98rem; color: var(--text-main);">${parseFloat(order.total_amount).toFixed(2)} Birr</div>
+[RESOLVED] admin.js:584:     <span class="menu-price-tag">${parseFloat(dish.price).toFixed(2)} Birr</span>
+[RESOLVED] admin.js:646:     <td><strong>${c.total_orders || 0}</strong> order(s)</td>
+[RESOLVED] admin.js:647:     <td><strong style="color: #065f46;">${parseFloat(c.total_spent || 0).toFixed(2)} Birr</strong></td>
+[RESOLVED] admin.js:699:     <div style="font-weight: 700;">${parseFloat(it.subtotal || it.unit_price * it.quantity).toFixed(2)} Birr</div>
+[RESOLVED] admin.js:737:     <span>${parseFloat(order.total_amount).toFixed(2)} Birr</span>
+[RESOLVED] admin.js:741:     <span>0.00 Birr (Standard)</span>
+[RESOLVED] admin.js:745:     <span style="color: var(--primary);">${parseFloat(order.total_amount).toFixed(2)} Birr</span>
+[RESOLVED] index.html:156:   <span><i class="fa-solid fa-bicycle"></i> 50 Birr delivery</span>
+[RESOLVED] index.html:173:   <span><i class="fa-solid fa-bicycle"></i> 35 Birr delivery</span>
+[RESOLVED] index.html:190:   <span><i class="fa-solid fa-bicycle"></i> 60 Birr delivery</span>
+[RESOLVED] index.html:207:   <span><i class="fa-solid fa-bicycle"></i> 50 Birr delivery</span>
+[RESOLVED] index.html:328:   <p>Invite friends and earn 200 Birr credit!</p>
+[RESOLVED] index.html:361:   <p>On orders over 500 Birr</p>
+[RESOLVED] index.html:503:   <strong id="cartSubtotalText">0.00 Birr</strong>
+[RESOLVED] index.html:507:   <strong id="cartDiscountText">-0.00 Birr</strong>
+[RESOLVED] index.html:511:   <strong id="cartDeliveryFeeText">50.00 Birr</strong>
+[RESOLVED] index.html:515:   <strong id="cartTotalText">0.00 Birr</strong>
+[RESOLVED] index.html:574:   <strong id="modalComputedTotal">0.00 Birr</strong>
+[RESOLVED] profile.html:1010: Total: 912.00 Birr
+[RESOLVED] profile.html:1034: Olive & Thyme • 3 items • 680.00 Birr
+[RESOLVED] profile.html:1057: Pizza Locale • 2 items • 450.00 Birr
+[RESOLVED] profile.html:1079: Sushi Kai • 4 items • 890.00 Birr
+[RESOLVED] profile.html:1118: <strong style="color:var(--primary); font-size:1.1rem;">380.00 Birr</strong>
+[RESOLVED] profile.html:1135: <strong style="color:var(--primary); font-size:1.1rem;">750.00 Birr</strong>
+[RESOLVED] profile.html:1152: <strong style="color:var(--primary); font-size:1.1rem;">320.00 Birr</strong>
+[RESOLVED] script.js:400:    bundlePrices: 750.00 Birr, 480.00 Birr, 280.00 Birr
+[RESOLVED] script.js:571:    <span class="food-price">${dish.price.toFixed(2)} Birr</span>
+[RESOLVED] script.js:624:    <span class="addon-price">${addon.price > 0 ? '+' + addon.price.toFixed(2) + ' Birr' : 'Free'}</span>
+[RESOLVED] script.js:665:    dom.modalComputedTotal.textContent = `${total.toFixed(2)} Birr`;
+[RESOLVED] script.js:777:    <span class="cart-item-price">${(item.unitPrice * item.quantity).toFixed(2)} Birr</span>
+[RESOLVED] script.js:788:    dom.cartDiscountText.textContent = `-${discount.toFixed(2)} Birr`;
+[RESOLVED] script.js:793:    deliveryFee = subtotal > 0 ? 50.00 : 0;
+[RESOLVED] script.js:796:    dom.cartSubtotalText.textContent = `${subtotal.toFixed(2)} Birr`;
+[RESOLVED] script.js:797:    dom.cartDeliveryFeeText.textContent = subtotal > 500 ? "FREE" : `${deliveryFee.toFixed(2)} Birr`;
+[RESOLVED] script.js:798:    dom.cartTotalText.textContent = `${(subtotal > 500 ? subtotal - discount : total).toFixed(2)} Birr`;
+================================================================================
+ALL 40 CURRENCY OCCURRENCES COMPLETED SUCCESSFULLY
+================================================================================

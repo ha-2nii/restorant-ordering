@@ -9,23 +9,23 @@
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   
-  <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+  <!-- Google Fonts: Plus Jakarta Sans, Playfair Display, DM Serif Display & Satisfy -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700;1,800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=Satisfy&display=swap" rel="stylesheet">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=10">
   
   <!-- Main Script -->
-  <script src="script.js" defer></script>
+  <script src="script.js?v=10" defer></script>
 </head>
 <body>
 
   <!-- =========================================================================
        1. NAVIGATION / HEADER (EXACTLY AS IN SCREENSHOT)
        ========================================================================= -->
-  <header class="site-header" id="siteHeader">
+  <header class="site-header site-header-transparent" id="siteHeader">
     <div class="container header-inner">
       <!-- Brand Logo -->
       <a href="#home" class="brand-logo" id="brandLogo" aria-label="Habesha Bites Home">
@@ -60,7 +60,7 @@
 
         <!-- User Avatar -->
         <a href="profile.html" class="user-profile-btn" id="userProfileBtn" aria-label="User Profile" title="My Account">
-          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="User Profile">
+          <i class="fa-solid fa-user" aria-hidden="true"></i>
         </a>
 
         <!-- Cart Button with Count Badge -->
@@ -79,40 +79,76 @@
 
   <main>
     <!-- =======================================================================
-         2. HERO SECTION
+         2. HERO SECTION (OVERHEAD FOOD PHOTOGRAPHY + LEFT SEARCH HERO)
          ======================================================================= -->
     <section class="hero-section" id="home">
-      <div class="container">
-        <div class="hero-grid">
-          <!-- Left Hero Content -->
-          <div class="hero-content">
-            <span class="hero-badge-tag">
-              <i class="fa-solid fa-bolt"></i> Fast 20-35 min Doorstep Delivery
-            </span>
-            <h1 class="hero-title">
-              Good Food, Right When You <span class="highlight">Want It</span>
+      <!-- Full-Width Looping Food Video Background & Moody Left Scrim -->
+      <div class="hero-bg-layer" aria-hidden="true">
+        <video
+          class="hero-bg-art"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          poster="images/hero-overhead-food.jpg"
+        >
+          <source src="images/71283c92006649f0a845f44e78e1cfd8_720w.mp4" type="video/mp4">
+        </video>
+        <div class="hero-bg-scrim"></div>
+      </div>
+
+      <!-- Left-Aligned Hero Content Container -->
+      <div class="hero-content-layer">
+        <div class="container">
+          <div class="hero-content-left">
+
+            <!-- Translucent Pill Badge -->
+            <div class="hero-pill-badge">
+              <span class="hero-pill-dot" aria-hidden="true"></span>
+              <span>Over 200+ restaurants in your area</span>
+            </div>
+
+            <!-- Main Two-Line Serif Headline -->
+            <h1 class="hero-headline">
+              <span class="hero-title-white">Great food,</span>
+              <span class="hero-title-amber">delivered fast.</span>
             </h1>
+
+            <!-- Subtitle -->
             <p class="hero-subtitle">
-              Your favorite meals, delivered hot and fresh to your door.
+              Discover restaurants near you. From sushi to pizza &mdash; freshly prepared and at your door in minutes.
             </p>
-            <div class="hero-cta-group">
-              <a href="#explore" class="btn-primary" id="heroOrderNowBtn">
-                Order Now <i class="fa-solid fa-arrow-right"></i>
-              </a>
-            </div>
-          </div>
 
-          <!-- Right Hero Media Visual -->
-          <div class="hero-media-wrap">
-            <div class="hero-media-card">
-              <img 
-                src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=85" 
-                alt="Delicious Mediterranean feast with grilled skewers, fresh pita, salad, and hummus" 
-                class="hero-main-img"
-              >
+            <!-- Inline Location + Search + Find Food Row -->
+            <form class="hero-search-row" id="heroSearchForm">
+              <button type="button" class="hero-location-box" id="heroLocationBtn" aria-label="Change delivery location">
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <span id="heroLocationText">Addis Ababa, Ethiopia</span>
+              </button>
 
+              <div class="hero-search-box">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input
+                  type="text"
+                  id="heroSearchInput"
+                  placeholder="Restaurants, cuisines, dishes..."
+                  aria-label="Search restaurants, cuisines, or dishes"
+                >
               </div>
+
+              <button type="submit" class="hero-find-btn" id="heroFindFoodBtn">
+                Find food
+              </button>
+            </form>
+
+            <!-- Bottom Stats Row -->
+            <div class="hero-stats-row">
+              <div class="hero-stat-item"><strong>200+</strong> Restaurants</div>
+              <div class="hero-stat-item"><strong>4.8 <i class="fa-solid fa-star" aria-hidden="true"></i></strong> Average rating</div>
+              <div class="hero-stat-item"><strong>30 min</strong> Avg. delivery</div>
             </div>
+
           </div>
         </div>
       </div>
@@ -153,7 +189,7 @@
               <div class="restaurant-meta">
                 <span><i class="fa-regular fa-clock"></i> 25–35 min</span>
                 <span>•</span>
-                <span><i class="fa-solid fa-bicycle"></i> $2.49 delivery</span>
+                <span><i class="fa-solid fa-bicycle"></i> 50 Birr delivery</span>
               </div>
             </div>
           </article>
@@ -170,7 +206,7 @@
               <div class="restaurant-meta">
                 <span><i class="fa-regular fa-clock"></i> 20–30 min</span>
                 <span>•</span>
-                <span><i class="fa-solid fa-bicycle"></i> $1.50 delivery</span>
+                <span><i class="fa-solid fa-bicycle"></i> 35 Birr delivery</span>
               </div>
             </div>
           </article>
@@ -187,7 +223,7 @@
               <div class="restaurant-meta">
                 <span><i class="fa-regular fa-clock"></i> 30–40 min</span>
                 <span>•</span>
-                <span><i class="fa-solid fa-bicycle"></i> $2.99 delivery</span>
+                <span><i class="fa-solid fa-bicycle"></i> 60 Birr delivery</span>
               </div>
             </div>
           </article>
@@ -204,7 +240,7 @@
               <div class="restaurant-meta">
                 <span><i class="fa-regular fa-clock"></i> 25–35 min</span>
                 <span>•</span>
-                <span><i class="fa-solid fa-bicycle"></i> $2.49 delivery</span>
+                <span><i class="fa-solid fa-bicycle"></i> 50 Birr delivery</span>
               </div>
             </div>
           </article>
@@ -325,7 +361,7 @@
           <div class="refer-card">
             <div class="refer-card-header">
               <h4>Refer & Earn</h4>
-              <p>Invite friends and earn $10 credit!</p>
+              <p>Invite friends and earn 200 Birr credit!</p>
             </div>
             <button class="btn-invite" id="btnInviteFriends">Invite Now</button>
             <div class="gift-illustration">
@@ -358,7 +394,7 @@
           <div class="deal-banner-card deal-light" data-code="FREESHIP">
             <div class="deal-copy">
               <h4>Free Delivery</h4>
-              <p>On orders over $25</p>
+              <p>On orders over 500 Birr</p>
               <span class="promo-code-badge">Use Code: <strong>FREESHIP</strong></span>
             </div>
             <div class="deal-media">
@@ -500,19 +536,19 @@
 
         <div class="summary-line">
           <span>Subtotal</span>
-          <strong id="cartSubtotalText">$0.00</strong>
+          <strong id="cartSubtotalText">0.00 Birr</strong>
         </div>
         <div class="summary-line" id="cartDiscountRow" style="display:none; color:var(--accent);">
           <span>Promo Discount</span>
-          <strong id="cartDiscountText">-$0.00</strong>
+          <strong id="cartDiscountText">-0.00 Birr</strong>
         </div>
         <div class="summary-line">
           <span>Delivery Fee</span>
-          <strong id="cartDeliveryFeeText">$2.49</strong>
+          <strong id="cartDeliveryFeeText">50.00 Birr</strong>
         </div>
         <div class="summary-line total-line">
           <span>Total</span>
-          <strong id="cartTotalText">$0.00</strong>
+          <strong id="cartTotalText">0.00 Birr</strong>
         </div>
 
         <button class="btn-checkout-now" id="btnProceedCheckout" disabled>
@@ -571,7 +607,7 @@
           </div>
           <button class="btn-confirm-add" id="btnConfirmDishAdd">
             <span>Add to Order</span>
-            <strong id="modalComputedTotal">$0.00</strong>
+            <strong id="modalComputedTotal">0.00 Birr</strong>
           </button>
         </div>
       </div>

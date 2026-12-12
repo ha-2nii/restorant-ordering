@@ -64,46 +64,46 @@ try {
         $sampleOrders = [
             [
                 'number' => 'ET-9182',
-                'amount' => 46.50,
+                'amount' => 850.00,
                 'address' => 'Kazanchis, Near ECA Building, Addis Ababa',
                 'phone' => '+251 91 234 5678',
                 'status' => 'pending',
                 'items' => [
-                    ['Special Sizzling Ribeye Tibs', 24.50, 1, 24.50],
-                    ['Grand Doro Wat with Ayib', 22.00, 1, 22.00]
+                    ['Special Sizzling Ribeye Tibs', 450.00, 1, 450.00],
+                    ['Grand Doro Wat with Ayib', 400.00, 1, 400.00]
                 ]
             ],
             [
                 'number' => 'ET-8721',
-                'amount' => 38.49,
+                'amount' => 730.00,
                 'address' => 'Bole Medhanialem, Atlas Road, Addis Ababa',
                 'phone' => '+251 92 888 1234',
                 'status' => 'preparing',
                 'items' => [
-                    ['Royal Beyaynetu Vegan Platter', 19.50, 1, 19.50],
-                    ['Black Truffle Pizza Margherita', 18.99, 1, 18.99]
+                    ['Royal Beyaynetu Vegan Platter', 350.00, 1, 350.00],
+                    ['Black Truffle Pizza Margherita', 380.00, 1, 380.00]
                 ]
             ],
             [
                 'number' => 'ET-7319',
-                'amount' => 54.00,
+                'amount' => 1100.00,
                 'address' => 'Sarbet, Old Airport area, Addis Ababa',
                 'phone' => '+251 93 456 7890',
                 'status' => 'on_the_way',
                 'items' => [
-                    ['Special Kitfo with Kocho', 23.50, 2, 47.00],
-                    ['Crispy Falafel Mezze Platter', 14.50, 1, 14.50]
+                    ['Special Kitfo with Kocho', 420.00, 2, 840.00],
+                    ['Crispy Falafel Mezze Platter', 260.00, 1, 260.00]
                 ]
             ],
             [
                 'number' => 'ET-6104',
-                'amount' => 38.49,
+                'amount' => 750.00,
                 'address' => 'CMC Michael, Addis Ababa',
                 'phone' => '+251 91 555 4321',
                 'status' => 'delivered',
                 'items' => [
-                    ['Tokyo Spicy Tonkotsu Ramen', 16.50, 1, 16.50],
-                    ['Lemon Herb Grilled Salmon', 21.99, 1, 21.99]
+                    ['Tokyo Spicy Tonkotsu Ramen', 320.00, 1, 320.00],
+                    ['Lemon Herb Grilled Salmon', 430.00, 1, 430.00]
                 ]
             ]
         ];

@@ -6,6 +6,9 @@
 
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/auth_check.php';
+require_once __DIR__ . '/portal_schema.php';
+
+ensureAdminPortalSchema($pdo);
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
@@ -31,17 +34,44 @@ if (!$orderId || !in_array($status, $allowedStatuses, true)) {
 }
 
 try {
-    $stmt = $pdo->prepare("UPDATE orders SET status = ? WHERE id = ?");
-    $stmt->execute([$status, $orderId]);
+    $curStmt = $pdo->prepare("SELECT order_number, status, status_history, created_at FROM orders WHERE id = ?");
+    $curStmt->execute([$orderId]);
+    $existing = $curStmt->fetch();
 
-    if ($stmt->rowCount() > 0 || true) {
-        echo json_encode([
-            'success'   => true,
-            'message'   => "Order status updated to '{$status}' successfully.",
-            'order_id'  => $orderId,
-            'new_status'=> $status
-        ]);
+    $history = [];
+    if ($existing && !empty($existing['status_history'])) {
+        $decoded = json_decode($existing['status_history'], true);
+        if (is_array($decoded)) {
+            $history = $decoded;
+        }
+    } elseif ($existing) {
+        $history[] = [
+            'status' => $existing['status'],
+            'timestamp' => $existing['created_at'],
+            'note' => 'Initial status'
+        ];
     }
+
+    $actor = trim($input['actor'] ?? ($_SESSION['user']['name'] ?? 'Admin'));
+    $history[] = [
+        'status' => $status,
+        'timestamp' => date('c'),
+        'note' => trim($input['note'] ?? "Updated by {$actor}")
+    ];
+
+    $stmt = $pdo->prepare("UPDATE orders SET status = ?, status_history = ? WHERE id = ?");
+    $stmt->execute([$status, json_encode($history), $orderId]);
+
+    $orderNum = $existing ? $existing['order_number'] : "#{$orderId}";
+    logAdminActivity($pdo, $actor, 'Order Status Updated', "Order #{$orderNum}", "Changed to {$status}");
+
+    echo json_encode([
+        'success'        => true,
+        'message'        => "Order status updated to '{$status}' successfully.",
+        'order_id'       => $orderId,
+        'new_status'     => $status,
+        'status_history' => $history
+    ]);
 } catch (Exception $e) {
     http_response_code(500);
     echo json_encode(['success' => false, 'message' => $e->getMessage()]);

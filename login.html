@@ -9,10 +9,10 @@
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   
-  <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+  <!-- Google Fonts: Plus Jakarta Sans, Playfair Display & Satisfy -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Satisfy&display=swap" rel="stylesheet">
   
   <!-- Base Stylesheet -->
   <link rel="stylesheet" href="style.css">
@@ -52,12 +52,12 @@
       max-width: 100%;
       min-height: 100vh;
       height: 100vh;
-      background: #ffffff;
+      background: radial-gradient(circle at 35% 58%, #ff4b1f 0%, #e62b16 28%, #9b131b 52%, #680b10 74%, #35040a 100%);
       border-radius: 0;
       border: none;
       box-shadow: none;
       display: grid;
-      grid-template-columns: 52% 48%;
+      grid-template-columns: 53% 47%;
       position: relative;
       overflow: hidden;
     }
@@ -66,17 +66,16 @@
        1. LEFT PROMOTIONAL SECTION (BURGUNDY GRADIENT & TALABAT HERO)
        ------------------------------------------------------------------------- */
     .auth-promo-panel {
-      background: #710a0b;
-      background: radial-gradient(circle at 75% 58%, #ff4b1f 0%, #e62b16 28%, #9b131b 52%, #680b10 74%, #35040a 100%);
+      background: transparent;
       position: relative;
       overflow: hidden;
       height: 100%;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 40px 52px 34px 52px;
+      padding: 40px 48px 34px 52px;
       color: #ffffff;
-      z-index: 1;
+      z-index: 2;
     }
 
     /* Subtle food illustration doodles in the background */
@@ -126,14 +125,32 @@
       position: absolute;
       bottom: -60px;
       left: -60px;
-      width: 380px;
-      height: 240px;
-      background: radial-gradient(ellipse at center, rgba(242, 84, 48, 0.75) 0%, rgba(217, 43, 22, 0.3) 50%, transparent 75%);
+      width: 400px;
+      height: 260px;
+      background: radial-gradient(ellipse at center, rgba(242, 84, 48, 0.7) 0%, rgba(217, 43, 22, 0.3) 50%, transparent 75%);
       border-radius: 50%;
       transform: rotate(-12deg);
       pointer-events: none;
       z-index: 1;
-      filter: blur(28px);
+      filter: blur(30px);
+    }
+
+    /* Bottom-left radiant swoosh waves (matches reference) */
+    .promo-bottom-waves {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 420px;
+      height: 190px;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .promo-bottom-waves svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     /* Content wrapper for Left Promo */
@@ -149,28 +166,40 @@
 
     /* Top: Brand Header */
     .promo-brand-header {
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
     .brand-link {
       display: inline-flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       text-decoration: none;
       color: #ffffff;
     }
 
+    .brand-badge-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-accent-slashes {
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 6px rgba(255, 87, 34, 0.45));
+    }
+
     .brand-badge-icon {
-      width: 46px;
-      height: 46px;
-      background: #ff5722;
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #ff6b3d 0%, #ff4514 100%);
       border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       color: #ffffff;
       box-shadow: 0 6px 18px rgba(255, 87, 34, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.2);
     }
 
     .brand-text-col {
@@ -179,7 +208,7 @@
     }
 
     .brand-title {
-      font-size: 1.6rem;
+      font-size: 1.65rem;
       font-weight: 800;
       letter-spacing: -0.4px;
       line-height: 1.1;
@@ -192,7 +221,7 @@
 
     .brand-slogan-text {
       font-size: 0.72rem;
-      color: rgba(255, 255, 255, 0.8);
+      color: rgba(255, 255, 255, 0.85);
       letter-spacing: 1.6px;
       text-transform: uppercase;
       font-weight: 700;
@@ -208,42 +237,119 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(8px);
-      padding: 6px 14px;
+      background: rgba(36, 5, 10, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px);
+      padding: 6px 16px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: #ffffff;
       margin-bottom: 14px;
       width: fit-content;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
 
     .promo-pill-tag i {
-      color: #ff6b3d;
+      color: #ff9100;
     }
 
+    /* Headline with heavy italic sans + script accent + arc */
     .promo-headline {
-      font-family: var(--font-serif);
-      font-size: clamp(1.9rem, 2.5vw, 2.6rem);
-      font-weight: 700;
-      line-height: 1.16;
-      margin-bottom: 12px;
-      color: #ffffff;
-      letter-spacing: -0.3px;
+      margin: 0 0 8px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.12;
     }
 
-    .promo-headline .highlight-orange {
-      color: #ff6b3d;
+    .headline-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .headline-line-1 {
+      font-size: clamp(2rem, 2.7vw, 2.85rem);
+    }
+
+    .headline-text-italic {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 900;
       font-style: italic;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .headline-accent-svg {
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 6px rgba(255, 87, 34, 0.45));
+    }
+
+    .headline-line-2 {
+      margin: 2px 0 0 -4px;
+    }
+
+    .headline-script {
+      font-family: 'Satisfy', 'Dancing Script', cursive;
+      font-size: clamp(2.9rem, 4vw, 4.1rem);
+      font-weight: 700;
+      line-height: 1.05;
+      background: linear-gradient(135deg, #ffc107 0%, #ffa726 35%, #ff5722 80%, #ff3d00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 12px rgba(255, 87, 34, 0.5));
+      display: inline-block;
+      padding-right: 8px;
+    }
+
+    .headline-line-3 {
+      font-size: clamp(2rem, 2.7vw, 2.85rem);
+      margin-top: -2px;
+    }
+
+    .headline-underline-arc-wrap {
+      width: 270px;
+      max-width: 92%;
+      height: 15px;
+      margin-top: 2px;
+      margin-bottom: 6px;
+      display: block;
+      filter: drop-shadow(0 2px 6px rgba(255, 87, 34, 0.4));
+    }
+
+    .headline-underline-arc {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Description with solid orange vertical accent bar */
+    .promo-desc-wrapper {
+      display: flex;
+      align-items: stretch;
+      gap: 14px;
+      max-width: 450px;
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+
+    .promo-desc-bar {
+      width: 3.5px;
+      min-width: 3.5px;
+      background: linear-gradient(180deg, #ff6b3d 0%, #ff5722 100%);
+      border-radius: 4px;
+      box-shadow: 0 0 10px rgba(255, 87, 34, 0.5);
     }
 
     .promo-description {
-      font-size: 0.92rem;
-      color: rgba(255, 255, 255, 0.85);
-      line-height: 1.55;
-      max-width: 440px;
+      font-size: 0.94rem;
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1.58;
+      margin: 0;
+      font-weight: 400;
     }
 
     /* Hero Food & Scooter Delivery Composite Visual */
@@ -251,7 +357,7 @@
       display: flex;
       align-items: flex-end;
       justify-content: flex-end;
-      margin: 4px -25px 14px -10px;
+      margin: 4px -25px 12px -10px;
       width: calc(100% + 35px);
       position: relative;
       z-index: 3;
@@ -271,75 +377,108 @@
       transform: scale(1.02);
     }
 
-    /* Bottom Feature Pill Bar */
-    .promo-feature-bar {
+    /* Bottom Feature Row (3 Columns with circular badges & stacked text) */
+    .promo-features-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 18px;
+      margin-top: 6px;
+      padding: 4px 0;
+      width: 100%;
+      z-index: 3;
+    }
+
+    .promo-feature-col {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .feature-icon-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(36, 4, 10, 0.72);
+      border: 1.5px solid rgba(255, 87, 34, 0.4);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 16px;
-      background: rgba(30, 4, 8, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(12px);
-      padding: 10px 24px;
-      border-radius: 999px;
-      width: fit-content;
-      margin: 0 auto;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      color: #ff6b3d;
+      font-size: 1rem;
+      flex-shrink: 0;
+      transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease;
     }
 
-    .feature-item {
+    .promo-feature-col:hover .feature-icon-circle {
+      transform: scale(1.08);
+      border-color: #ff6b3d;
+      color: #ffa726;
+      box-shadow: 0 4px 18px rgba(255, 87, 34, 0.4);
+    }
+
+    .feature-text-stack {
       display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .feature-text-stack .feature-title {
+      font-size: 0.88rem;
+      font-weight: 800;
       color: #ffffff;
+      letter-spacing: -0.2px;
       white-space: nowrap;
     }
 
-    .feature-icon {
-      color: #ff5722;
-      font-size: 0.88rem;
+    .feature-text-stack .feature-subtitle {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.85);
+      white-space: nowrap;
     }
 
-    .feature-sep {
-      color: rgba(255, 255, 255, 0.3);
-      font-size: 0.85rem;
-      font-weight: 300;
+    .feature-col-divider {
+      width: 1px;
+      height: 32px;
+      background: rgba(255, 107, 61, 0.35);
+      flex-shrink: 0;
     }
 
     /* -------------------------------------------------------------------------
        2. RIGHT FORM SECTION & CURVED TRANSITION
        ------------------------------------------------------------------------- */
     .auth-form-panel {
-      padding: 36px 54px;
+      padding: 36px 48px 36px 54px;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
       position: relative;
-      background: #ffffff;
+      background: transparent;
       height: 100%;
       overflow-y: auto;
-      z-index: 2;
+      z-index: 4;
     }
 
-    /* Smooth Organic SVG Curve Divider between Left & Right Sections */
+    /* Smooth Double S-Shaped SVG Curve Divider with Thin Orange Accent Line */
     .split-curve-divider {
       position: absolute;
-      left: calc(52% + 1px);
-      top: 0;
-      bottom: 0;
-      width: 90px;
-      transform: translateX(-100%);
+      inset: 0;
+      width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 10;
+      z-index: 3;
     }
 
     .split-curve-divider svg {
       width: 100%;
       height: 100%;
       display: block;
+    }
+
+    .s-curve-orange-line {
+      filter: drop-shadow(0 0 5px rgba(255, 87, 34, 0.45));
     }
 
     .auth-form-container {
@@ -756,9 +895,11 @@
         grid-template-columns: 1fr;
         height: auto;
         min-height: 100vh;
+        background: #ffffff;
       }
 
       .auth-promo-panel {
+        background: radial-gradient(circle at 75% 58%, #ff4b1f 0%, #e62b16 28%, #9b131b 52%, #680b10 74%, #35040a 100%);
         padding: 40px 24px 30px;
         min-height: auto;
       }
@@ -771,6 +912,7 @@
         padding: 32px 20px;
         height: auto;
         min-height: auto;
+        background: #ffffff;
       }
 
       .auth-form-container {
@@ -787,9 +929,27 @@
         max-width: 100%;
         max-height: 220px;
       }
+
+      .promo-features-row {
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+      }
+
+      .feature-col-divider {
+        display: none;
+      }
     }
 
     @media (max-width: 480px) {
+      .promo-features-row {
+        gap: 10px 16px;
+      }
+      .feature-icon-circle {
+        width: 36px;
+        height: 36px;
+        font-size: 0.9rem;
+      }
       .social-auth-grid {
         grid-template-columns: 1fr;
       }
@@ -824,30 +984,32 @@
             <rect x="16" y="62" width="88" height="11" rx="5.5" />
             <path d="M 20,78 C 20,90 100,90 100,78 Z" />
           </svg>
-
-          <!-- French Fries Doodle (Far-Left Edge) -->
-          <svg class="doodle doodle-fries" viewBox="0 0 100 120" fill="none" stroke="rgba(255, 185, 140, 0.24)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M 22,50 L 30,110 L 70,110 L 78,50 Z" />
-            <path d="M 30,50 C 40,58 60,58 70,50" />
-            <line x1="32" y1="50" x2="28" y2="15" />
-            <line x1="42" y1="50" x2="40" y2="10" />
-            <line x1="50" y1="50" x2="50" y2="8" />
-            <line x1="60" y1="50" x2="62" y2="12" />
-            <line x1="70" y1="50" x2="74" y2="20" />
-          </svg>
-
-          <!-- Pizza Slice Doodle (Bottom-Left) -->
-          <svg class="doodle doodle-pizza" viewBox="0 0 100 100" fill="none" stroke="rgba(255, 185, 140, 0.2)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M 50,15 L 85,85 C 65,95 35,95 15,85 Z" />
-            <path d="M 15,85 C 35,95 65,95 85,85" stroke-width="4" />
-            <circle cx="50" cy="50" r="4.5" />
-            <circle cx="40" cy="70" r="3.5" />
-            <circle cx="65" cy="65" r="4" />
-          </svg>
         </div>
 
         <!-- Radiant Orange Swoosh Layer in Bottom-Left -->
         <div class="promo-swoosh-layer" aria-hidden="true"></div>
+
+        <!-- Radiant Bottom-Left Wave Swooshes (Matches Reference) -->
+        <div class="promo-bottom-waves" aria-hidden="true">
+          <svg viewBox="0 0 420 190" fill="none" preserveAspectRatio="none">
+            <!-- Outer Amber/Orange Glow Wave -->
+            <path d="M -15,190 C 45,115 170,95 295,145 C 345,168 385,182 420,190 L -15,190 Z" fill="url(#bottomWaveGrad1)" />
+            <!-- Inner Fiery Vibrant Wave -->
+            <path d="M -15,190 C 25,135 120,125 210,160 C 255,175 290,185 330,190 L -15,190 Z" fill="url(#bottomWaveGrad2)" />
+            <defs>
+              <linearGradient id="bottomWaveGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff9800" stop-opacity="0.85" />
+                <stop offset="55%" stop-color="#ff5722" stop-opacity="0.55" />
+                <stop offset="100%" stop-color="#c62828" stop-opacity="0.05" />
+              </linearGradient>
+              <linearGradient id="bottomWaveGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffb74d" stop-opacity="0.95" />
+                <stop offset="60%" stop-color="#ff6d00" stop-opacity="0.75" />
+                <stop offset="100%" stop-color="#e62b16" stop-opacity="0.1" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
 
         <!-- Content Stack -->
         <div class="promo-content-wrapper">
@@ -855,8 +1017,15 @@
           <!-- Top: Brand Header -->
           <div class="promo-brand-header">
             <a href="index.html" class="brand-link" aria-label="Habesha Bites Home">
-              <div class="brand-badge-icon">
-                <i class="fa-solid fa-utensils"></i>
+              <div class="brand-badge-wrap">
+                <!-- Two angled orange accent dashes -->
+                <svg class="brand-accent-slashes" width="20" height="24" viewBox="0 0 20 24" fill="none" aria-hidden="true">
+                  <rect x="6" y="2" width="13" height="3.5" rx="1.75" transform="rotate(35 6 2)" fill="#ffa726" />
+                  <rect x="2" y="12" width="18" height="4" rx="2" transform="rotate(35 2 12)" fill="#ff5722" />
+                </svg>
+                <div class="brand-badge-icon">
+                  <i class="fa-solid fa-utensils"></i>
+                </div>
               </div>
               <div class="brand-text-col">
                 <span class="brand-title">Habesha<span>Bites</span></span>
@@ -873,14 +1042,51 @@
             </div>
 
             <h1 class="promo-headline">
-              Authentic Flavor,<br>
-              <span class="highlight-orange">Right When</span><br>
-              You Want It.
+              <span class="headline-line headline-line-1">
+                <!-- Two orange accent slashes (left) -->
+                <svg class="headline-accent-svg" width="26" height="24" viewBox="0 0 26 24" fill="none" aria-hidden="true">
+                  <rect x="7" y="2" width="13" height="4" rx="2" transform="rotate(35 7 2)" fill="#ffa726" />
+                  <rect x="2" y="12" width="22" height="4.5" rx="2.25" transform="rotate(35 2 12)" fill="#ff5722" />
+                </svg>
+                <span class="headline-text-italic">Authentic Flavor,</span>
+              </span>
+
+              <span class="headline-line headline-line-2">
+                <span class="headline-script">Right When</span>
+              </span>
+
+              <span class="headline-line headline-line-3">
+                <span class="headline-text-italic">You Want It.</span>
+                <!-- Two orange accent slashes (right) -->
+                <svg class="headline-accent-svg" width="26" height="24" viewBox="0 0 26 24" fill="none" aria-hidden="true">
+                  <rect x="4" y="4" width="22" height="4.5" rx="2.25" transform="rotate(35 4 4)" fill="#ff5722" />
+                  <rect x="9" y="14" width="13" height="4" rx="2" transform="rotate(35 9 14)" fill="#ffa726" />
+                </svg>
+              </span>
             </h1>
 
-            <p class="promo-description">
-              Sign in to unlock personalized meal recommendations, re-order your favorite Ethiopian dishes, and track deliveries straight to your door.
-            </p>
+            <!-- Underline Curved Arc Swoosh -->
+            <div class="headline-underline-arc-wrap" aria-hidden="true">
+              <svg class="headline-underline-arc" viewBox="0 0 260 16" fill="none" preserveAspectRatio="none">
+                <path d="M 0,2 C 65,15 195,15 260,2 C 195,11 65,11 0,2 Z" fill="url(#arcGradient)" />
+                <defs>
+                  <linearGradient id="arcGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#ff5722" stop-opacity="0.1" />
+                    <stop offset="30%" stop-color="#ffa726" />
+                    <stop offset="70%" stop-color="#ff6b3d" />
+                    <stop offset="100%" stop-color="#ff3d00" stop-opacity="0.1" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+
+            <!-- Description with solid orange vertical accent bar -->
+            <div class="promo-desc-wrapper">
+              <div class="promo-desc-bar" aria-hidden="true"></div>
+              <p class="promo-description">
+                Sign in to unlock personalized meal recommendations, re-order your favorite Ethiopian dishes, and track deliveries straight to your door.
+              </p>
+            </div>
           </div>
 
           <!-- Lower: Food & Delivery Scooter Visual (Burger + Delivery Scooter Rider) -->
@@ -893,31 +1099,80 @@
             >
           </div>
 
-          <!-- Bottom: Small Feature Bar -->
-          <div class="promo-feature-bar">
-            <div class="feature-item">
-              <i class="fa-solid fa-bolt feature-icon"></i>
-              <span>20–35 Min Delivery</span>
+          <!-- Bottom: Feature Highlights (3 Columns with Circular Badges) -->
+          <div class="promo-features-row" aria-label="Habesha Bites Highlights">
+            
+            <!-- Item 1: 20-35 Min Delivery -->
+            <div class="promo-feature-col">
+              <div class="feature-icon-circle">
+                <i class="fa-solid fa-bolt"></i>
+              </div>
+              <div class="feature-text-stack">
+                <span class="feature-title">20–35 Min</span>
+                <span class="feature-subtitle">Delivery</span>
+              </div>
             </div>
-            <span class="feature-sep">|</span>
-            <div class="feature-item">
-              <i class="fa-solid fa-shield-halved feature-icon"></i>
-              <span>Secure Checkout</span>
+
+            <div class="feature-col-divider" aria-hidden="true"></div>
+
+            <!-- Item 2: Secure Checkout -->
+            <div class="promo-feature-col">
+              <div class="feature-icon-circle">
+                <i class="fa-solid fa-shield-halved"></i>
+              </div>
+              <div class="feature-text-stack">
+                <span class="feature-title">Secure</span>
+                <span class="feature-subtitle">Checkout</span>
+              </div>
             </div>
-            <span class="feature-sep">|</span>
-            <div class="feature-item">
-              <i class="fa-solid fa-utensils feature-icon"></i>
-              <span>100% Authentic</span>
+
+            <div class="feature-col-divider" aria-hidden="true"></div>
+
+            <!-- Item 3: 100% Authentic -->
+            <div class="promo-feature-col">
+              <div class="feature-icon-circle">
+                <i class="fa-solid fa-utensils"></i>
+              </div>
+              <div class="feature-text-stack">
+                <span class="feature-title">100%</span>
+                <span class="feature-subtitle">Authentic</span>
+              </div>
             </div>
+
           </div>
 
         </div>
       </section>
 
-      <!-- Curved Organic Transition Wave Divider (placed between sections) -->
+      <!-- Smooth Double S-Shaped Curve Divider with Thin Orange Accent Line -->
       <div class="split-curve-divider" aria-hidden="true">
-        <svg viewBox="0 0 100 1000" preserveAspectRatio="none">
-          <path d="M 100,0 C 18,220 5,400 100,1000 L 100,0 Z" fill="#ffffff" />
+        <svg viewBox="0 0 1000 1000" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="sCurveOrangeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffa726" />
+              <stop offset="25%" stop-color="#ff7043" />
+              <stop offset="65%" stop-color="#ff5722" />
+              <stop offset="100%" stop-color="#f4511e" />
+            </linearGradient>
+          </defs>
+
+          <!-- White Form Panel Shape (Bounded on the left by the Double S-Curve) -->
+          <path 
+            class="s-curve-white-fill" 
+            d="M 580,0 C 565,120 536,260 548,460 C 562,660 588,830 572,1000 L 1000,1000 L 1000,0 Z" 
+            fill="#ffffff" 
+          />
+
+          <!-- Thin Glowing Orange Accent Line Tracing the Entire S-Curve -->
+          <path 
+            class="s-curve-orange-line" 
+            d="M 580,0 C 565,120 536,260 548,460 C 562,660 588,830 572,1000" 
+            fill="none" 
+            stroke="url(#sCurveOrangeGrad)" 
+            stroke-width="3.5" 
+            vector-effect="non-scaling-stroke" 
+            stroke-linecap="round" 
+          />
         </svg>
       </div>
 

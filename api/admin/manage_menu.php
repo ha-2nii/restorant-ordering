@@ -6,6 +6,9 @@
 
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/auth_check.php';
+require_once __DIR__ . '/portal_schema.php';
+
+ensureAdminPortalSchema($pdo);
 
 $method = $_SERVER['REQUEST_METHOD'];
 
@@ -134,6 +137,22 @@ if ($method === 'POST') {
                     'is_available' => $available
                 ]
             ]);
+            exit();
+        }
+
+        // 3b. Quick Price Update
+        if ($action === 'update_price') {
+            $id    = (int)($input['id'] ?? 0);
+            $price = floatval($input['price'] ?? 0);
+            if (!$id || $price <= 0) {
+                http_response_code(400);
+                echo json_encode(['success' => false, 'message' => 'Valid dish ID and positive price are required.']);
+                exit();
+            }
+            $stmt = $pdo->prepare("UPDATE menu_items SET price = ? WHERE id = ?");
+            $stmt->execute([$price, $id]);
+            logAdminActivity($pdo, $_SESSION['user']['name'] ?? 'Admin', 'Updated Dish Price', "Dish #{$id}", "New price: {$price} Birr");
+            echo json_encode(['success' => true, 'id' => $id, 'price' => $price]);
             exit();
         }
 

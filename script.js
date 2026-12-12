@@ -8,29 +8,43 @@
 // =============================================================================
 let MENU_DATA = [];
 
+const DEFAULT_ADMIN_MENU = [
+  { id: 101, name: "Grand Doro Wat with Ayib", category: "Habesha", price: 400, description: "Slow-simmered chicken stew in rich berbere sauce with spiced butter, egg, and fresh ayib.", image: "images/doro-wet.jpg", is_available: 1 },
+  { id: 102, name: "Special Sizzling Ribeye Tibs", category: "Habesha", price: 450, description: "Tender beef cubes sautéed with rosemary, red onions, green chili, and niter kibbeh.", image: "images/hero-dish-injera.png", is_available: 1 },
+  { id: 103, name: "Black Truffle Pizza Margherita", category: "Italian", price: 380, description: "Stone-baked sourdough pizza topped with fresh mozzarella, San Marzano tomato, and basil.", image: "images/hero-dish-pizza.png", is_available: 1 },
+  { id: 104, name: "Herb Roasted Chicken Pasta", category: "Italian", price: 340, description: "Creamy garlic parmesan fettuccine with roasted herb chicken and sun-dried tomatoes.", image: "images/hero-dish-pasta.png", is_available: 1 },
+  { id: 105, name: "Crispy Falafel Mezze Platter", category: "Mediterranean", price: 260, description: "Golden chickpea falafel served with creamy hummus, tahini, and warm pita.", image: "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=600&q=80", is_available: 1 },
+  { id: 106, name: "Tokyo Spicy Tonkotsu Ramen", category: "Asian", price: 320, description: "Rich savory broth, handmade noodles, soft-boiled egg, scallions, and chili oil.", image: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=600&q=80", is_available: 1 }
+];
+
+function mapAdminDishToFront(item) {
+  return {
+    id: String(item.id),
+    name: item.name,
+    cuisine: item.category || "Habesha",
+    price: parseFloat(item.price || 0),
+    prepTime: "20-30m",
+    rating: 4.9,
+    reviews: 12,
+    isPopular: false,
+    isChefPick: false,
+    isSpicy: (item.category || "").toLowerCase() === "habesha",
+    isVegetarian: false,
+    image: item.image || "images/doro-wet.jpg",
+    description: item.description || "Freshly prepared daily in the Habesha Bites kitchen.",
+    addons: []
+  };
+}
+
 async function fetchDynamicMenu() {
   // 1. First attempt: fetch from MySQL database API
   try {
     const res = await fetch("api/menu/get_menu.php");
     if (res.ok) {
       const data = await res.json();
-      if (data.success && Array.isArray(data.items)) {
-        MENU_DATA = data.items.map(item => ({
-          id: String(item.id),
-          name: item.name,
-          cuisine: item.category || "Habesha",
-          price: parseFloat(item.price),
-          prepTime: "20-30m",
-          rating: 5.0,
-          reviews: 1,
-          isPopular: false,
-          isChefPick: false,
-          isSpicy: false,
-          isVegetarian: false,
-          image: item.image || "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80",
-          description: item.description || "",
-          addons: []
-        }));
+      if (data.success && Array.isArray(data.items) && data.items.length > 0) {
+        MENU_DATA = data.items.map(mapAdminDishToFront);
+        renderMenuCategoryTabs();
         renderExploreMenuGrid();
         return;
       }
@@ -39,47 +53,43 @@ async function fetchDynamicMenu() {
     // Backend offline / direct browser file mode
   }
 
-  // 2. Second attempt: Read dishes saved from Admin Panel in localStorage
+  // 2. Second attempt: Read dishes managed in Admin Portal (localStorage)
   try {
     const saved = localStorage.getItem("habeshabites_admin_menu");
-    if (saved) {
+    if (saved !== null) {
       const parsed = JSON.parse(saved);
-      if (Array.isArray(parsed) && parsed.length > 0) {
-        // If it was the old mock list, clear it out
-        if (parsed.some(d => d.name === "Special Sizzling Ribeye Tibs" && d.id === 1)) {
-          MENU_DATA = [];
-          localStorage.setItem("habeshabites_admin_menu", JSON.stringify([]));
-        } else {
-          MENU_DATA = parsed
-            .filter(item => item.is_available == 1)
-            .map(item => ({
-              id: String(item.id),
-              name: item.name,
-              cuisine: item.category || "Habesha",
-              price: parseFloat(item.price),
-              prepTime: "20-30m",
-              rating: 5.0,
-              reviews: 1,
-              isPopular: false,
-              isChefPick: false,
-              isSpicy: false,
-              isVegetarian: false,
-              image: item.image || "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80",
-              description: item.description || "",
-              addons: []
-            }));
-        }
+      if (Array.isArray(parsed)) {
+        MENU_DATA = parsed
+          .filter(item => item.is_available === undefined || item.is_available == 1)
+          .map(mapAdminDishToFront);
       } else {
         MENU_DATA = [];
       }
     } else {
-      MENU_DATA = [];
+      MENU_DATA = DEFAULT_ADMIN_MENU.map(mapAdminDishToFront);
     }
   } catch (e) {
-    MENU_DATA = [];
+    MENU_DATA = DEFAULT_ADMIN_MENU.map(mapAdminDishToFront);
   }
 
+  renderMenuCategoryTabs();
   renderExploreMenuGrid();
+}
+
+function renderMenuCategoryTabs() {
+  if (!dom.menuFilterTabs) return;
+  const baseCats = ["Mediterranean", "Italian", "Asian", "Habesha", "Beverages", "Desserts"];
+  const dishCats = MENU_DATA.map(d => d.cuisine).filter(Boolean);
+  const allCats = Array.from(new Set([...baseCats, ...dishCats]));
+
+  dom.menuFilterTabs.innerHTML = [
+    `<button class="cat-tab-btn ${state.activeFilter === "all" ? "active" : ""}" data-filter="all">All Dishes (${MENU_DATA.length})</button>`,
+    ...allCats.map(cat => {
+      const label = cat === "Habesha" ? "Habesha Specials" : cat;
+      const isAct = state.activeFilter.toLowerCase() === cat.toLowerCase() ? "active" : "";
+      return `<button class="cat-tab-btn ${isAct}" data-filter="${cat}">${label}</button>`;
+    })
+  ].join("");
 }
 
 // =============================================================================
@@ -170,6 +180,10 @@ const dom = {
   btnInviteFriends:    document.getElementById("btnInviteFriends"),
 
   // Hero
+  heroLocationBtn:     document.getElementById("heroLocationBtn"),
+  heroLocationText:    document.getElementById("heroLocationText"),
+  heroSearchForm:      document.getElementById("heroSearchForm"),
+  heroSearchInput:     document.getElementById("heroSearchInput"),
   heroOrderNowBtn:     document.getElementById("heroOrderNowBtn"),
   btnQuickOrderSpecial:document.getElementById("btnQuickOrderSpecial"),
 };
@@ -183,6 +197,11 @@ document.addEventListener("DOMContentLoaded", () => {
   bindEventListeners();
   activateNavOnScroll();
   initHeaderScrollBehavior();
+  window.addEventListener("storage", (e) => {
+    if (e.key === "habeshabites_admin_menu") {
+      fetchDynamicMenu();
+    }
+  });
 });
 
 // =============================================================================
@@ -207,11 +226,16 @@ function bindEventListeners() {
     btn.addEventListener("click", () => {
       const city = btn.dataset.city;
       state.deliveryLocation = city;
-      dom.currentLocationText.textContent = city;
+      if (dom.currentLocationText) dom.currentLocationText.textContent = city;
+      if (dom.heroLocationText) dom.heroLocationText.textContent = city;
       closeLocationModal();
       showToast(`📍 Delivery location set to ${city}`, "success");
     });
   });
+
+  if (dom.heroLocationBtn) {
+    dom.heroLocationBtn.addEventListener("click", openLocationModal);
+  }
 
   dom.mobileMenuToggle.addEventListener("click", toggleMobileMenu);
 
@@ -376,10 +400,21 @@ function bindEventListeners() {
     }
   });
 
-  // ---- Hero CTA Buttons ----
-  dom.heroOrderNowBtn.addEventListener("click", (e) => {
-    // Just let the href anchor scroll, handled by CSS smooth scroll
-  });
+  // ---- Hero Search & CTA ----
+  if (dom.heroSearchForm) {
+    dom.heroSearchForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const query = dom.heroSearchInput ? dom.heroSearchInput.value.trim() : "";
+      state.searchQuery = query.toLowerCase();
+      if (dom.menuFoodSearchInput) dom.menuFoodSearchInput.value = query;
+      renderExploreMenuGrid();
+      const exploreEl = document.getElementById("explore");
+      if (exploreEl) exploreEl.scrollIntoView({ behavior: "smooth" });
+    });
+  }
+  if (dom.heroOrderNowBtn) {
+    dom.heroOrderNowBtn.addEventListener("click", () => {});
+  }
 
   // ---- Chef's Special Quick Order ----
   if (dom.btnQuickOrderSpecial) {
@@ -397,7 +432,7 @@ function bindEventListeners() {
         "b-date": "Date Night Bundle",
         "b-solo": "Solo Comfort Bundle"
       };
-      const bundlePrices = { "b-family": 39.99, "b-date": 24.99, "b-solo": 14.99 };
+      const bundlePrices = { "b-family": 750.00, "b-date": 480.00, "b-solo": 280.00 };
       const bundleImages = {
         "b-family": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=80",
         "b-date": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=400&q=80",
@@ -551,7 +586,7 @@ function createDishCardHTML(dish) {
   return `
     <article class="food-card" data-id="${dish.id}">
       <div class="food-card-media">
-        <img src="${dish.image}" alt="${dish.name}" class="food-img" loading="lazy">
+        <img src="${dish.image}" alt="${dish.name}" class="food-img" loading="lazy" onerror="this.src='images/doro-wet.jpg'">
         <div class="food-card-badges">${badgesHTML}</div>
         <div class="food-prep-tag">
           <i class="fa-regular fa-clock"></i> ${dish.prepTime}
@@ -568,7 +603,7 @@ function createDishCardHTML(dish) {
         <h3 class="food-title">${dish.name} ${dietIcons}</h3>
         <p class="food-desc">${dish.description}</p>
         <div class="food-card-footer">
-          <span class="food-price">$${dish.price.toFixed(2)}</span>
+          <span class="food-price">${dish.price.toFixed(2)} Birr</span>
           <div class="card-action-btns">
             <button class="btn-customize-dish" data-id="${dish.id}" title="Customize this dish" aria-label="Customize ${dish.name}">
               <i class="fa-solid fa-sliders"></i>
@@ -621,7 +656,7 @@ function openDishModal(dish) {
           <input type="checkbox" id="modalAddon_${idx}" data-idx="${idx}" class="modal-addon-checkbox">
           <span>${addon.name}</span>
         </div>
-        <span class="addon-price">${addon.price > 0 ? '+$' + addon.price.toFixed(2) : 'Free'}</span>
+        <span class="addon-price">${addon.price > 0 ? '+' + addon.price.toFixed(2) + ' Birr' : 'Free'}</span>
       </label>
     `).join("");
 
@@ -662,7 +697,7 @@ function recalcModalPrice() {
   if (!state.currentDish) return;
   const addonsTotal = state.modalSelectedAddons.reduce((sum, a) => sum + a.price, 0);
   const total = (state.currentDish.price + addonsTotal) * state.modalQty;
-  dom.modalComputedTotal.textContent = `$${total.toFixed(2)}`;
+  dom.modalComputedTotal.textContent = `${total.toFixed(2)} Birr`;
 }
 
 function confirmAddToCart() {
@@ -774,7 +809,7 @@ function updateCartUI() {
             </button>
           </div>
         </div>
-        <span class="cart-item-price">$${(item.unitPrice * item.quantity).toFixed(2)}</span>
+        <span class="cart-item-price">${(item.unitPrice * item.quantity).toFixed(2)} Birr</span>
       </div>
     `).join("");
     dom.btnProceedCheckout.disabled = false;
@@ -785,17 +820,17 @@ function updateCartUI() {
   if (state.appliedPromo && subtotal > 0) {
     discount = (subtotal * state.appliedPromo.pct) / 100;
     dom.cartDiscountRow.style.display = "flex";
-    dom.cartDiscountText.textContent = `-$${discount.toFixed(2)}`;
+    dom.cartDiscountText.textContent = `-${discount.toFixed(2)} Birr`;
   } else {
     dom.cartDiscountRow.style.display = "none";
   }
 
-  const deliveryFee = subtotal > 0 ? 2.49 : 0;
+  const deliveryFee = subtotal > 0 ? 50.00 : 0;
   const total = subtotal - discount + deliveryFee;
 
-  dom.cartSubtotalText.textContent = `$${subtotal.toFixed(2)}`;
-  dom.cartDeliveryFeeText.textContent = subtotal > 25 ? "FREE" : `$${deliveryFee.toFixed(2)}`;
-  dom.cartTotalText.textContent = `$${(subtotal > 25 ? subtotal - discount : total).toFixed(2)}`;
+  dom.cartSubtotalText.textContent = `${subtotal.toFixed(2)} Birr`;
+  dom.cartDeliveryFeeText.textContent = subtotal > 500 ? "FREE" : `${deliveryFee.toFixed(2)} Birr`;
+  dom.cartTotalText.textContent = `${(subtotal > 500 ? subtotal - discount : total).toFixed(2)} Birr`;
 }
 
 // Exposed for inline onclick

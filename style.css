@@ -130,6 +130,85 @@ img {
   height: 74px;
 }
 
+/* Transparent Navbar Overlay for Home Hero */
+.site-header.site-header-transparent {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.site-header.site-header-transparent:not(.scrolled) .brand-name {
+  color: #ffffff;
+}
+
+.site-header.site-header-transparent:not(.scrolled) .brand-slogan {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.site-header.site-header-transparent:not(.scrolled) .nav-item-link {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.site-header.site-header-transparent:not(.scrolled) .nav-item-link:hover,
+.site-header.site-header-transparent:not(.scrolled) .nav-item-link.active {
+  color: #ffffff;
+}
+
+.site-header.site-header-transparent:not(.scrolled) .location-pill {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.site-header.site-header-transparent:not(.scrolled) .location-pill i.fa-chevron-down {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.site-header.site-header-transparent:not(.scrolled) .cart-icon-btn {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.site-header.site-header-transparent:not(.scrolled) .cart-icon-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.site-header.site-header-transparent:not(.scrolled) .user-profile-btn {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.site-header.site-header-transparent:not(.scrolled) .user-profile-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.site-header.site-header-transparent:not(.scrolled) .mobile-menu-toggle {
+  color: #ffffff;
+}
+
+.site-header.site-header-transparent.scrolled {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(232, 228, 220, 0.85);
+}
+
 .header-inner {
   display: flex;
   align-items: center;
@@ -258,12 +337,15 @@ img {
   height: 40px;
   border-radius: 50%;
   overflow: hidden;
-  border: 2px solid var(--border-light);
+  border: 1px solid var(--border-light);
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #eee;
-  transition: transform var(--transition-fast), border-color var(--transition-fast);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-size: 1rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast), color var(--transition-fast);
 }
 
 .user-profile-btn img {
@@ -330,69 +412,246 @@ img {
 }
 
 /* =============================================================================
-   HERO SECTION
+   HERO SECTION (OVERHEAD FOOD PHOTOGRAPHY + LEFT SEARCH HERO)
    ============================================================================= */
 .hero-section {
   position: relative;
-  padding: 56px 0 72px;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
   overflow: hidden;
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.05fr 1.15fr;
+  background-color: #1c1612;
+  display: flex;
   align-items: center;
-  gap: 48px;
 }
 
-.hero-content {
-  max-width: 540px;
+.hero-bg-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
 }
 
-.hero-badge-tag {
+.hero-bg-art {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.hero-bg-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(16, 12, 9, 0.78) 0%,
+    rgba(16, 12, 9, 0.54) 44%,
+    rgba(16, 12, 9, 0.22) 100%
+  );
+}
+
+.hero-content-layer {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: clamp(96px, 12vh, 130px) 0 clamp(48px, 7vh, 88px);
+}
+
+.hero-content-left {
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* 1. Frosted Top Pill Badge */
+.hero-pill-badge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(242, 84, 48, 0.1);
-  color: var(--accent);
+  background: rgba(110, 56, 30, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.94);
   padding: 6px 14px;
-  border-radius: var(--radius-full);
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  margin-bottom: 20px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+  margin-bottom: 18px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
-.hero-title {
-  font-family: var(--font-serif);
-  font-size: clamp(2.8rem, 5vw, 4.2rem);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -1.2px;
-  color: var(--text-main);
-  margin-bottom: 20px;
+.hero-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ea580c;
+  box-shadow: 0 0 8px rgba(234, 88, 12, 0.75);
+  flex-shrink: 0;
 }
 
-.hero-title .highlight {
-  color: var(--accent);
-  font-style: italic;
-  font-weight: 700;
-  display: inline-block;
-  position: relative;
+/* 2. Two-Line Serif Headline */
+.hero-headline {
+  font-family: 'Playfair Display', 'DM Serif Display', Georgia, serif;
+  font-weight: 800;
+  line-height: 1.03;
+  letter-spacing: -0.8px;
+  margin: 0 0 14px;
+  display: flex;
+  flex-direction: column;
 }
 
+.hero-title-white {
+  display: block;
+  font-size: clamp(2.85rem, 5.2vw, 4.5rem);
+  color: #ffffff;
+}
+
+.hero-title-amber {
+  display: block;
+  font-size: clamp(2.85rem, 5.2vw, 4.5rem);
+  color: #f6ad4c;
+}
+
+/* 3. Subtitle */
 .hero-subtitle {
-  font-size: 1.12rem;
-  color: var(--text-muted);
-  line-height: 1.6;
-  margin-bottom: 36px;
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.55;
+  font-weight: 400;
+  max-width: 510px;
+  margin: 0 0 26px;
 }
 
-.hero-cta-group {
+/* 4. Inline Location + Search + Find Food Row */
+.hero-search-row {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+.hero-location-box {
+  height: 46px;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #1d211f;
+  font-size: 0.83rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+  flex-shrink: 0;
+}
+
+.hero-location-box i {
+  color: #e84a1b;
+  font-size: 0.92rem;
+}
+
+.hero-location-box:hover {
+  background: #faf9f7;
+}
+
+.hero-search-box {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+}
+
+.hero-search-box i {
+  color: #9ca3af;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.hero-search-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.85rem;
+  color: #1d211f;
+}
+
+.hero-search-box input::placeholder {
+  color: #9ca3af;
+}
+
+.hero-find-btn {
+  height: 46px;
+  padding: 0 22px;
+  background: #e84a1b;
+  color: #ffffff;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 6px 20px rgba(232, 74, 27, 0.36);
+  flex-shrink: 0;
+}
+
+.hero-find-btn:hover {
+  background: #d33d12;
+  transform: translateY(-1px);
+}
+
+/* 5. Bottom Stats Row */
+.hero-stats-row {
+  display: flex;
+  align-items: center;
+  gap: 22px;
   flex-wrap: wrap;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.hero-stat-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.hero-stat-item strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.hero-stat-item i {
+  color: #f6ad4c;
+  font-size: 0.78rem;
+}
+
+/* Visually Hidden Utility for Semantic Accessibility */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
 }
 
 .btn-primary {
@@ -454,94 +713,7 @@ img {
   color: white;
 }
 
-/* Hero Media */
-.hero-media-wrap {
-  position: relative;
-}
 
-.hero-media-card {
-  position: relative;
-  border-radius: var(--radius-xl);
-  overflow: hidden;
-  box-shadow: var(--shadow-xl);
-  background: #eee;
-}
-
-.hero-main-img {
-  width: 100%;
-  height: 480px;
-  object-fit: cover;
-  transition: transform 0.6s ease;
-}
-
-.hero-media-card:hover .hero-main-img {
-  transform: scale(1.03);
-}
-
-/* Floating Badges on Hero */
-.floating-stat-pill {
-  position: absolute;
-  bottom: 24px;
-  left: 24px;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(12px);
-  padding: 12px 20px;
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  animation: floatSubtle 4s ease-in-out infinite;
-}
-
-.stat-icon {
-  width: 42px;
-  height: 42px;
-  background: var(--primary-light);
-  color: var(--primary);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.2rem;
-}
-
-.stat-info strong {
-  display: block;
-  font-size: 0.95rem;
-  font-weight: 800;
-  color: var(--text-main);
-}
-
-.stat-info span {
-  font-size: 0.76rem;
-  color: var(--text-muted);
-}
-
-.floating-rating-pill {
-  position: absolute;
-  top: 24px;
-  right: 24px;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(12px);
-  padding: 8px 16px;
-  border-radius: var(--radius-full);
-  box-shadow: var(--shadow-md);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.88rem;
-  font-weight: 700;
-}
-
-.floating-rating-pill i {
-  color: var(--star);
-}
-
-@keyframes floatSubtle {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
-}
 
 /* =============================================================================
    SECTION: FIND RESTAURANTS NEAR YOU
@@ -2458,13 +2630,6 @@ img {
 }
 
 @media (max-width: 992px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 36px;
-  }
-  .hero-main-img {
-    height: 380px;
-  }
   .combos-grid {
     grid-template-columns: 1fr;
   }
@@ -2524,6 +2689,47 @@ img {
   }
 }
 
+@media (max-width: 900px) {
+  .hero-section {
+    min-height: 100svh;
+  }
+  .hero-content-layer {
+    padding: 104px 0 48px;
+  }
+}
+
+@media (max-width: 680px) {
+  .hero-section {
+    min-height: 100svh;
+  }
+  .hero-content-layer {
+    padding: 98px 0 42px;
+  }
+  .hero-bg-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(16, 12, 9, 0.65) 0%,
+      rgba(16, 12, 9, 0.74) 100%
+    );
+  }
+  .hero-search-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-location-box,
+  .hero-search-box,
+  .hero-find-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .hero-location-box {
+    justify-content: flex-start;
+  }
+  .hero-stats-row {
+    gap: 14px;
+  }
+}
+
 @media (max-width: 520px) {
   .cuisines-list {
     grid-template-columns: repeat(2, 1fr);
@@ -2533,10 +2739,6 @@ img {
   }
   .menu-food-grid {
     grid-template-columns: 1fr;
-  }
-  .hero-cta-group {
-    flex-direction: column;
-    align-items: stretch;
   }
   .btn-primary, .btn-secondary {
     justify-content: center;

@@ -6,6 +6,9 @@
 
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/auth_check.php';
+require_once __DIR__ . '/portal_schema.php';
+
+ensureAdminPortalSchema($pdo);
 
 $status = trim($_GET['status'] ?? 'all');
 $search = trim($_GET['search'] ?? '');
@@ -20,6 +23,12 @@ try {
             o.delivery_address,
             o.contact_phone,
             o.status,
+            o.rider_id,
+            o.rider_name,
+            o.payment_method,
+            o.payment_status,
+            o.delivery_status,
+            o.status_history,
             o.created_at,
             COALESCE(u.name, 'Guest Customer') AS customer_name,
             COALESCE(u.email, 'guest@habeshabites.com') AS customer_email
@@ -54,6 +63,17 @@ try {
     foreach ($orders as &$order) {
         $itemStmt->execute([$order['id']]);
         $order['items'] = $itemStmt->fetchAll();
+        $decodedHistory = json_decode($order['status_history'] ?? '[]', true);
+        if (!is_array($decodedHistory) || empty($decodedHistory)) {
+            $decodedHistory = [
+                [
+                    'status' => $order['status'],
+                    'timestamp' => $order['created_at'],
+                    'note' => 'Order placed'
+                ]
+            ];
+        }
+        $order['status_history'] = $decodedHistory;
     }
 
     echo json_encode([

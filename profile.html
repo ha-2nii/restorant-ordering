@@ -100,6 +100,17 @@
       box-shadow: var(--shadow-lg);
     }
 
+    .profile-avatar-placeholder {
+      background: linear-gradient(135deg, var(--primary) 0%, #1d5244 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.6rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
     .avatar-edit-badge {
       position: absolute;
       bottom: 4px;
@@ -820,8 +831,8 @@
         </a>
 
         <!-- User Avatar - Active -->
-        <a href="profile.html" class="user-profile-btn" style="border: 2px solid var(--accent);" aria-label="User Profile" title="My Account">
-          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="User Profile">
+        <a href="profile.html" class="user-profile-btn" style="border: 2px solid var(--accent); background: var(--primary); color: #ffffff;" aria-label="User Profile" title="My Account">
+          <i class="fa-solid fa-user" aria-hidden="true"></i>
         </a>
 
         <!-- Cart Button -->
@@ -855,12 +866,9 @@
         <div class="profile-header-content">
           <div class="profile-avatar-wrap">
             <div class="profile-avatar-box">
-              <img 
-                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" 
-                alt="Almaz Bekele" 
-                class="profile-avatar-img"
-                id="displayAvatarImg"
-              >
+              <div class="profile-avatar-img profile-avatar-placeholder" id="displayAvatarImg" aria-label="Account Avatar">
+                <i class="fa-solid fa-user" aria-hidden="true"></i>
+              </div>
               <button class="avatar-edit-badge" title="Change avatar photo" onclick="showNotification('📸 Change photo feature opened!', 'info')">
                 <i class="fa-solid fa-camera"></i>
               </button>
@@ -1007,7 +1015,7 @@
                   <strong>Items:</strong> 1x Special Doro Wat with Ayib, 2x Injera Extra, 1x Fresh Tej Honey Wine
                 </div>
                 <div style="font-size:0.95rem; font-weight:800; color:var(--primary);">
-                  Total: $28.50 (912 ETB)
+                  Total: 912.00 Birr
                 </div>
               </div>
             </div>
@@ -1031,7 +1039,7 @@
                       <small style="color:var(--text-muted);">Oct 24, 2026 • 7:15 PM</small>
                     </div>
                     <div style="font-size:0.86rem; color:var(--text-muted);">
-                      Olive & Thyme • 3 items • $34.50
+                      Olive & Thyme • 3 items • 680.00 Birr
                     </div>
                     <div class="order-dish-thumbs">
                       <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=100&q=80" alt="Family Feast" class="order-dish-thumb">
@@ -1054,7 +1062,7 @@
                       <small style="color:var(--text-muted);">Oct 18, 2026 • 1:30 PM</small>
                     </div>
                     <div style="font-size:0.86rem; color:var(--text-muted);">
-                      Pizza Locale • 2 items • $22.99
+                      Pizza Locale • 2 items • 450.00 Birr
                     </div>
                     <div class="order-dish-thumbs">
                       <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=100&q=80" alt="Pizza" class="order-dish-thumb">
@@ -1076,7 +1084,7 @@
                       <small style="color:var(--text-muted);">Oct 11, 2026 • 8:40 PM</small>
                     </div>
                     <div style="font-size:0.86rem; color:var(--text-muted);">
-                      Sushi Kai • 4 items • $48.20
+                      Sushi Kai • 4 items • 890.00 Birr
                     </div>
                     <div class="order-dish-thumbs">
                       <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=100&q=80" alt="Sushi" class="order-dish-thumb">
@@ -1115,7 +1123,7 @@
                       <p style="font-size:0.82rem; color:var(--text-muted);">Chef's special with garlic herb butter</p>
                     </div>
                     <div class="saved-dish-meta">
-                      <strong style="color:var(--primary); font-size:1.1rem;">$21.99</strong>
+                      <strong style="color:var(--primary); font-size:1.1rem;">380.00 Birr</strong>
                       <button class="btn-reorder" onclick="reorderDish('Lemon Herb Grilled Salmon')">
                         <i class="fa-solid fa-plus"></i> Add
                       </button>
@@ -1132,7 +1140,7 @@
                       <p style="font-size:0.82rem; color:var(--text-muted);">Generous platter with skewers & salads</p>
                     </div>
                     <div class="saved-dish-meta">
-                      <strong style="color:var(--primary); font-size:1.1rem;">$39.99</strong>
+                      <strong style="color:var(--primary); font-size:1.1rem;">750.00 Birr</strong>
                       <button class="btn-reorder" onclick="reorderDish('Family Feast Platter')">
                         <i class="fa-solid fa-plus"></i> Add
                       </button>
@@ -1149,7 +1157,7 @@
                       <p style="font-size:0.82rem; color:var(--text-muted);">Mozzarella, black truffle oil & basil</p>
                     </div>
                     <div class="saved-dish-meta">
-                      <strong style="color:var(--primary); font-size:1.1rem;">$18.99</strong>
+                      <strong style="color:var(--primary); font-size:1.1rem;">320.00 Birr</strong>
                       <button class="btn-reorder" onclick="reorderDish('Artisan Truffle Pizza')">
                         <i class="fa-solid fa-plus"></i> Add
                       </button>
@@ -1425,6 +1433,10 @@
       const name = document.getElementById("inputFirstName").value;
       const city = document.getElementById("inputCity").value;
       document.getElementById("displayProfileName").innerHTML = `${name} <span class="member-badge"><i class="fa-solid fa-crown"></i> VIP Gold</span>`;
+      const avatarEl = document.getElementById("displayAvatarImg");
+      if (avatarEl && name) {
+        avatarEl.textContent = name.trim().charAt(0).toUpperCase();
+      }
       document.getElementById("currentLocationText").textContent = city;
       showNotification("✅ Profile details updated successfully!", "success");
     }
@@ -1491,6 +1503,10 @@
           const nameEl = document.getElementById("displayProfileName");
           if (nameEl) {
             nameEl.innerHTML = `${user.name} <span class="member-badge"><i class="fa-solid fa-crown"></i> VIP Gold</span>`;
+          }
+          const avatarEl = document.getElementById("displayAvatarImg");
+          if (avatarEl) {
+            avatarEl.textContent = user.name.trim().charAt(0).toUpperCase();
           }
           const locEl = document.getElementById("currentLocationText");
           if (locEl && user.city) {
